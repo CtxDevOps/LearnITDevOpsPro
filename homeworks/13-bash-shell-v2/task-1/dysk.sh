@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # dysk.sh - script to monitor disk space usage
+
+# strict mode setup
 set -euo pipefail
 
 THRESHOLD_PERCENT=85
