@@ -1,0 +1,6 @@
+# {{ ansible_managed }}
+# Konfiguracja wygenerowana dla hosta: {{ inventory_hostname }}
+
+server_name {{ app_domain | mandatory }};
+worker_processes {{ app_worker_processes | mandatory }};
+error_log /var/log/app/error.log {{ app_log_level | mandatory }};

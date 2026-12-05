@@ -1,0 +1,10 @@
+# Raport stanu floty serwerów
+
+Wygenerowano przez Ansible. Liczba hostów w inwentarzu: **{{ groups['all'] | length }}**.
+
+| Nazwa hosta | Adres IP | System i wersja | Liczba rdzeni | Pamięć (MB) | Grupy |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+{% for host in groups['all'] | sort %}
+{% set fakty = hostvars[host]['ansible_facts'] | default({}) %}
+| {{ host }} | {{ fakty.get('default_ipv4', {}).get('address') | default(hostvars[host].get('ansible_host', 'N/A')) }} | {{ fakty.get('distribution', 'N/A') }} {{ fakty.get('distribution_version', '') }} | {{ fakty.get('processor_vcpus', 'N/A') }} | {{ fakty.get('memtotal_mb', 'N/A') }} | {{ hostvars[host].get('group_names', []) | join(', ') }} |
+{% endfor %}

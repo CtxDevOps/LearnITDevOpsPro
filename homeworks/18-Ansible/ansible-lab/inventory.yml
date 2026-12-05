@@ -1,0 +1,46 @@
+---
+all:
+  children:
+    web:
+      hosts:
+        dev-web1:
+          ansible_connection: local
+        stg-web1:
+          ansible_connection: local
+        prod-web1:
+          ansible_connection: local
+    db:
+      hosts:
+        dev-db1:
+          ansible_connection: local
+        stg-db1:
+          ansible_connection: local
+        prod-db1:
+          ansible_connection: local
+
+    dev:
+      children:
+        dev_web:
+          hosts:
+            dev-web1:
+        dev_db:
+          hosts:
+            dev-db1:
+
+    staging:
+      children:
+        staging_web:
+          hosts:
+            stg-web1:
+        staging_db:
+          hosts:
+            stg-db1:
+
+    prod:
+      children:
+        prod_web:
+          hosts:
+            prod-web1:
+        prod_db:
+          hosts:
+            prod-db1:

@@ -1,0 +1,4 @@
+---
+app_worker_processes: 2
+app_log_level: "info"
+app_domain: "staging.sklep.local"

@@ -1,0 +1,4 @@
+---
+app_worker_processes: 8
+app_log_level: "warn"
+app_domain: "sklep.pl"

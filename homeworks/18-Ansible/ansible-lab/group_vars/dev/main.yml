@@ -1,0 +1,4 @@
+---
+app_worker_processes: 1
+app_log_level: "debug"
+app_domain: "dev.sklep.local"

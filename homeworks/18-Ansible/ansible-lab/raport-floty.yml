@@ -1,0 +1,12 @@
+---
+- name: Zbieranie faktów o flocie i generowanie raportu Markdown
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: Raport o flocie jest wygenerowany na maszynie sterującej
+      ansible.builtin.template:
+        src: templates/raport-floty.md.j2
+        dest: "{{ playbook_dir }}/raport-floty.md"
+        mode: "0644"
+      delegate_to: localhost
+      run_once: true
